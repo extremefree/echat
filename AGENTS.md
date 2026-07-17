@@ -10,8 +10,9 @@
 - **UI 组件**: shadcn/ui (基于 Radix UI)
 - **Styling**: Tailwind CSS 4
 - **实时通信**: WebSocket (ws 库)
-- **数据库**: Supabase (PostgreSQL)
+- **数据库**: SQLite (better-sqlite3，同步 API，WAL 模式)
 - **密码哈希**: bcryptjs
+- **重要**: sqlite-client.js 必须是纯 CJS (.js)，不可有同名 .ts 文件（tsx 会优先加载 .ts 导致 better-sqlite3 无法解析）
 
 ## 目录结构
 ```
@@ -58,8 +59,8 @@
 │   │   ├── ws-client.ts                     # 客户端 WebSocket
 │   │   └── utils.ts                         # 通用工具
 │   ├── storage/database/
-│   │   ├── supabase-client.ts               # Supabase 客户端
-│   │   └── shared/schema.ts                 # Drizzle 表结构（含 3 个新表）
+│   │   ├── sqlite-client.js              # SQLite 客户端（纯 CJS，导出 getDb/uuid/now）
+│   │   └── shared/schema.ts              # Drizzle 表结构定义（参考用）
 │   ├── components/ui/                       # shadcn/ui 组件
 │   └── server.ts                            # 自定义服务器（注册新广播函数）
 ├── scripts/
@@ -78,9 +79,10 @@
 - **login_attempts** *(新)*: id (UUID PK), identifier, ip_address, success, created_at — 登录尝试审计（用于分析暴力破解）
 - **admin_audit_logs** *(新)*: id (UUID PK), admin_username, admin_id, action, target_type, target_value, detail, ip_address, created_at — 所有管理员操作的审计日志
 - **muted_devices / banned_devices / banned_usernames**: 设备禁言/设备封禁/用户名封禁
-- **RLS**: 场景 A (service_role_key 绕过 RLS，无需 policy)
+- **SQLite**: 单文件数据库，位于 `/data/chat.db`，首次启动自动建表
+- **无 RLS**: SQLite 无行级安全策略，权限逻辑在 API 层实现
 
-> 数据库迁移脚本：[scripts/migration.sql](scripts/migration.sql)（在 Supabase SQL Editor 中执行，幂等可重复）
+> 数据库表由 `sqlite-client.js` 中的 `initTables()` 自动创建（幂等，CREATE IF NOT EXISTS）
 
 ## 管理员 (Root)
 - 用户名: root
@@ -179,6 +181,7 @@
 
 ## 代码风格指南
 - 严格 TypeScript，禁止隐式 any
-- 字段名 snake_case (Supabase 约束)
-- 所有 Supabase 操作必须检查 error 并 throw
+- 字段名 snake_case (SQLite 约束)
+- 所有 SQLite 操作使用 better-sqlite3 同步 API（prepare/run/get/all）
+- sqlite-client.js 必须保持 .js 扩展名和 CJS 格式（require/module.exports），不可转为 .ts
 - 密码绝不日志输出

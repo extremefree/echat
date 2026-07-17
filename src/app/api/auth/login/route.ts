@@ -8,7 +8,7 @@ import {
   isDeviceBanned,
   isUsernameBanned,
 } from '@/lib/auth';
-import { getDb } from '@/storage/database/sqlite-client';
+import { getDb } from '@/storage/database/sqlite-client.js';
 import {
   getClientIp,
   isIpBanned,

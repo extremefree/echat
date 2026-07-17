@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/storage/database/sqlite-client';
+import { getDb } from '@/storage/database/sqlite-client.js';
 import { verifySession, isAdmin } from '@/lib/auth';
 
 export async function POST(request: NextRequest) {

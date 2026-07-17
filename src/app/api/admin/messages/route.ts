@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/storage/database/sqlite-client';
+import { getDb } from '@/storage/database/sqlite-client.js';
 import { verifyPageSession, isAdmin } from '@/lib/auth';
 
 /** DELETE /api/admin/messages — 删除指定消息（admin only） */
@@ -14,7 +14,13 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: '权限不足' }, { status: 403 });
     }
 
-    const { messageId } = await request.json() as { messageId: string };
+    let messageId = '';
+    try {
+      const body = await request.json() as { messageId: string };
+      messageId = body.messageId;
+    } catch {
+      // DELETE 请求可能没有 body
+    }
     if (!messageId) {
       return NextResponse.json({ error: '缺少消息ID' }, { status: 400 });
     }

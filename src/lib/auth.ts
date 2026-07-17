@@ -1,4 +1,4 @@
-import { getDb, uuid, now } from '@/storage/database/sqlite-client';
+import { getDb, uuid, now } from '@/storage/database/sqlite-client.js';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 

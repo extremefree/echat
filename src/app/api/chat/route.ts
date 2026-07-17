@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyPageSession, isUserMuted, isDeviceMuted, getSessionDeviceId } from '@/lib/auth';
-import { getDb, uuid } from '@/storage/database/sqlite-client';
+import { getDb, uuid } from '@/storage/database/sqlite-client.js';
 
 export async function POST(request: NextRequest) {
   try {

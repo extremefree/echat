@@ -1,7 +1,7 @@
 /**
  * 管理员审计日志工具
  */
-import { getDb, uuid } from '@/storage/database/sqlite-client';
+import { getDb, uuid } from '@/storage/database/sqlite-client.js';
 
 export type AuditAction =
   | 'ban_ip'

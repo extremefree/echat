@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDb, uuid } from '@/storage/database/sqlite-client';
+import { getDb, uuid } from '@/storage/database/sqlite-client.js';
 import { verifyPageSession, isAdmin } from '@/lib/auth';
 
 interface MutedDeviceRow {

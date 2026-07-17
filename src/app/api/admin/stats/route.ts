@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/storage/database/sqlite-client';
+import { getDb } from '@/storage/database/sqlite-client.js';
 import { verifyPageSession, isAdmin } from '@/lib/auth';
 
 /** GET /api/admin/stats — 统计数据

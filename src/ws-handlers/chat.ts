@@ -1,6 +1,6 @@
 import { WebSocketServer, WebSocket } from 'ws';
 import type { IncomingMessage } from 'http';
-import { getDb, uuid, now as nowTs } from '@/storage/database/sqlite-client';
+import { getDb, uuid, now as nowTs } from '@/storage/database/sqlite-client.js';
 import { sanitizeMessageContent } from '@/lib/security';
 
 interface ClientInfo {
@@ -213,8 +213,8 @@ export function setupChatHandler(wss: WebSocketServer): void {
               const db = getDb();
               messageId = uuid();
               db.prepare(`
-                INSERT INTO chat_messages (id, username, content, user_id, file_url, file_name, file_size, file_type)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO chat_messages (id, username, content, user_id, file_url, file_name, file_size)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
               `).run(
                 messageId,
                 info.username,
@@ -223,7 +223,6 @@ export function setupChatHandler(wss: WebSocketServer): void {
                 fileUrl,
                 fileName,
                 fileSize,
-                fileType,
               );
             } catch {
               // 持久化失败不阻塞广播

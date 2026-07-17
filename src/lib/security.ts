@@ -1,7 +1,7 @@
 /**
  * 安全工具：IP 提取、密码强度、速率限制、IP 封禁
  */
-import { getDb, uuid } from '@/storage/database/sqlite-client';
+import { getDb, uuid } from '@/storage/database/sqlite-client.js';
 
 // ──────────── IP 提取 ────────────
 

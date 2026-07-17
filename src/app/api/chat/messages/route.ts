@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/storage/database/sqlite-client';
+import { getDb } from '@/storage/database/sqlite-client.js';
 import { verifyPageSession, isAdmin } from '@/lib/auth';
 
 interface MessageRow {
@@ -12,7 +12,6 @@ interface MessageRow {
   file_url: string | null;
   file_name: string | null;
   file_size: number | null;
-  file_type: string | null;
 }
 
 /** GET /api/chat/messages — 获取聊天历史记录 */
@@ -28,7 +27,7 @@ export async function GET(request: NextRequest) {
     const limit = Math.min(parseInt(searchParams.get('limit') || '50', 10), 200);
     const before = searchParams.get('before'); // cursor: 加载更早的消息
 
-    const selectCols = 'id, username, content, created_at, recalled, user_id, file_url, file_name, file_size, file_type';
+    const selectCols = 'id, username, content, created_at, recalled, user_id, file_url, file_name, file_size';
     const rows = (before
       ? db.prepare(`
           SELECT ${selectCols}
@@ -63,7 +62,6 @@ export async function GET(request: NextRequest) {
           fileUrl: m.file_url,
           fileName: m.file_name,
           fileSize: m.file_size,
-          fileType: m.file_type,
         } : {}),
         // root 可见原始内容和 user_id
         ...(isRoot && m.recalled ? { _original_content: m.content } : {}),

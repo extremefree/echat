@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/storage/database/sqlite-client';
+import { getDb } from '@/storage/database/sqlite-client.js';
 import { verifyPageSession, isAdmin } from '@/lib/auth';
 
 /** POST /api/admin/mute-user — 禁言/解禁用户 */

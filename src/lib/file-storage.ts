@@ -3,7 +3,7 @@
  */
 import { join, extname, dirname } from 'path';
 import { accessSync } from 'fs';
-import { getDb, uuid } from '@/storage/database/sqlite-client';
+import { getDb, uuid } from '@/storage/database/sqlite-client.js';
 
 /** 最大文件大小：10MB */
 export const MAX_FILE_SIZE = 10 * 1024 * 1024;
